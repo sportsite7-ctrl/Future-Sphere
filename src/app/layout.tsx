@@ -13,9 +13,9 @@ export const metadata: Metadata = {
   description: "News, research and clear explanations about artificial intelligence and emerging technology.",
   applicationName: "Future Sphere",
   icons: {
-    icon: [{ url: "/favicon.png", type: "image/png", sizes: "192x192" }],
-    shortcut: ["/favicon.png"],
-    apple: [{ url: "/favicon.png", type: "image/png", sizes: "192x192" }]
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    shortcut: ["/favicon.svg"],
+    apple: [{ url: "/favicon.svg", type: "image/svg+xml" }]
   },
   openGraph: {
     title: "Future Sphere — AI news and insights",
