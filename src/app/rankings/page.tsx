@@ -115,7 +115,7 @@ export default async function RankingsPage() {
   const en = locale === "en";
   const localizedDate = (date: string) => en ? date : date.replace("Nov", "лист.").replace("Dec", "груд.");
   const localizedMetric = (metric: string) => en ? metric : metric.replace("Index score · higher is better", "Бал індексу · вище — краще").replace("Arena rating · higher is better", "Рейтинг Arena · вище — краще").replace("Elo rating · higher is better", "Рейтинг Elo · вище — краще");
-  const localizedDetail = (detail?: string) => !detail || en ? detail ?? "—" : detail.replace(/\bMax\b/g, "Макс.").replace(/\bxHigh\b/g, "Дуже високий").replace(/\bHigh\b/g, "Високий").replace(/\bRank\b/g, "Місце");
+  const localizedDetail = (detail?: string) => !detail || en ? detail ?? "—" : detail.replace(/\bRank\s+\d+\s*[·•-]?\s*/g, "").replace(/\bMax\b/g, "Макс.").replace(/\bxHigh\b/g, "Дуже високий").replace(/\bHigh\b/g, "Високий");
   const localizedCaveat = (index: number, caveat?: string) => en || !caveat ? caveat : [
     "Індекс об’єднує кілька оцінювань текстових і практичних завдань. Це не спеціалізований тест зображень або відео; різні налаштування тієї самої моделі наведено окремо.",
     "Поточна сторінка Arena показує точний бал лідера та порядок п’яти найкращих моделей. Неопубліковані оцінки позначено тире, а не вигадано.",
@@ -192,8 +192,8 @@ export default async function RankingsPage() {
                 ][index]}</p>
               </div>
               <div className="ranking-simple-meta">
-                <span>{ranking.metric}</span>
-                <small>{labels.updated}: {ranking.updated}</small>
+                <span>{localizedMetric(ranking.metric)}</span>
+                <small>{labels.updated}: {localizedDate(ranking.updated)}</small>
               </div>
             </div>
             <div className="ranking-simple-table-wrap">
