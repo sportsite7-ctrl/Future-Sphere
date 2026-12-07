@@ -1,22 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocale, localeUrl } from "@/lib/locale";
-
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
-  return {
-    title: locale === "en" ? "Contact Future Sphere" : "Контакти Future Sphere",
-    description: locale === "en" ? "Send corrections, source suggestions and feedback about Future Sphere." : "Повідомте про помилки, запропонуйте джерело або залиште відгук про Future Sphere.",
-    alternates: { canonical: localeUrl(locale, "/contact"), languages: { "uk-UA": localeUrl("uk", "/contact"), "en-US": localeUrl("en", "/contact") } },
-  };
+ const locale=await getLocale();
+ return {title:locale==="en"?"Contact Future Sphere":"Контакти Future Sphere",description:locale==="en"?"Send corrections, source suggestions and feedback about Future Sphere.":"Повідомте про помилки, запропонуйте джерело або залиште відгук про Future Sphere.",alternates:{canonical:localeUrl(locale,"/contact"),languages:{"uk-UA":localeUrl("uk","/contact"),"en-US":localeUrl("en","/contact")}}};
 }
-
-export default async function ContactPage() {
-  const locale = await getLocale();
-  const en = locale === "en";
-  return <section className="listing-page page-shell legal-page">
-    <div className="article-breadcrumb"><Link href={`/${locale}`}>{en ? "Home" : "Головна"}</Link><span>/</span><span>{en ? "Contact" : "Контакти"}</span></div>
-    <div className="listing-heading"><div className="section-kicker">FUTURE SPHERE</div><h1>{en ? "Get in touch" : "Зв’язатися з нами"}<span>.</span></h1><p>{en ? "Corrections, feedback and suggestions for original sources are welcome." : "Ми відкриті до повідомлень про помилки, відгуків і пропозицій першоджерел."}</p></div>
-    <div className="article-source-note"><b>{en ? "Project feedback" : "Зворотний зв’язок"}</b><p>{en ? "The project does not currently publish a dedicated editorial email address or operate a contact form. For a correction or technical issue, you can open an issue in the public project repository." : "Наразі проєкт не публікує окрему редакційну email-адресу та не має форми зворотного зв’язку. Щоб повідомити про помилку або технічну проблему, можна створити звернення у відкритому репозиторії проєкту."}</p><a href="https://github.com/sportsite7-ctrl/Future-Sphere/issues" target="_blank" rel="noreferrer">{en ? "Open project issue tracker" : "Відкрити звернення до проєкту"} ↗</a></div>
-  </section>;
+export default async function ContactPage(){
+ const locale=await getLocale(); const en=locale==="en";
+ return <section className="listing-page page-shell legal-page contact-page">
+  <div className="article-breadcrumb"><Link href={"/"+locale}>{en?"Home":"Головна"}</Link><span>/</span><span>{en?"Contact":"Контакти"}</span></div>
+  <div className="listing-heading"><div className="section-kicker">FUTURE SPHERE / CONTACT</div><h1>{en?"Let's make it better.":"Допоможімо зробити краще."}<span>.</span></h1><p>{en?"Found an error, have a source to recommend or want to share feedback? Choose a topic and reach the project team.":"Помітили помилку, маєте цікаве першоджерело або хочете залишити відгук? Оберіть тему та зв’яжіться з командою проєкту."}</p></div>
+  <div className="contact-layout">
+   <div className="contact-primary"><span className="contact-eyebrow">{en?"THE BEST WAY TO REACH US":"НАЙЗРУЧНІШИЙ СПОСІБ ЗВ’ЯЗКУ"}</span><h2>{en?"Write to the project":"Напишіть команді проєкту"}</h2><p>{en?"Future Sphere currently receives corrections and technical reports through GitHub Issues. This keeps reports clear and trackable. Please do not include private or sensitive information.":"Наразі Future Sphere приймає повідомлення про помилки та технічні проблеми через GitHub Issues. Так звернення не губляться, а їхній статус можна відстежити. Не додавайте приватну чи чутливу інформацію."}</p><a className="contact-primary-link" href="https://github.com/sportsite7-ctrl/Future-Sphere/issues/new/choose" target="_blank" rel="noreferrer">{en?"Create a message":"Створити звернення"} <span>↗</span></a><small>{en?"Opens the project's public issue tracker.":"Відкриється публічний трекер звернень проєкту."}</small></div>
+   <div className="contact-topics"><article><span>01 / {en?"EDITORIAL":"РЕДАКЦІЯ"}</span><h3>{en?"Corrections and sources":"Виправлення та джерела"}</h3><p>{en?"Report an incorrect detail, broken source link or suggest an original publication.":"Повідомте про неточність, непрацююче посилання або запропонуйте першоджерело."}</p></article><article><span>02 / {en?"RANKINGS":"РЕЙТИНГИ"}</span><h3>{en?"Data and methodology":"Дані та методологія"}</h3><p>{en?"Point out outdated model information or suggest a transparent benchmark.":"Вкажіть на застарілі дані про модель або запропонуйте прозоре джерело оцінювання."}</p></article><article><span>03 / {en?"TECHNICAL":"ТЕХНІЧНЕ"}</span><h3>{en?"Website feedback":"Відгук про сайт"}</h3><p>{en?"Describe a display issue, broken page or accessibility problem.":"Опишіть проблему з відображенням, непрацюючу сторінку чи питання доступності."}</p></article></div>
+  </div>
+  <nav className="contact-legal"><span>{en?"Project information":"Інформація про проєкт"}</span><Link href={"/"+locale+"/about"}>{en?"About Future Sphere":"Про проєкт"}</Link><Link href={"/"+locale+"/privacy"}>{en?"Privacy policy":"Політика конфіденційності"}</Link><Link href={"/"+locale+"/terms"}>{en?"Terms of use":"Умови використання"}</Link></nav>
+ </section>;
 }
