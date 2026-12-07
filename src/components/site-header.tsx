@@ -20,8 +20,10 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   ];
   function changeLocale(next: Locale) {
     if (next === locale) return;
-    const target = `/${next}`;
-    window.location.assign(target);
+    const currentPath = window.location.pathname;
+    const localizedPath = currentPath.replace(/^\/(uk|en)(?=\/|$)/, `/${next}`);
+    const target = localizedPath === currentPath && !/^\/(uk|en)(?:\/|$)/.test(currentPath) ? `/${next}${currentPath === "/" ? "" : currentPath}` : localizedPath;
+    window.location.assign(`${target}${window.location.search}${window.location.hash}`);
   }
   return (
     <header className="site-header">

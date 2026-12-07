@@ -12,7 +12,7 @@ export function NewsCard({ story, locale = "uk" }: { story: Story; locale?: Loca
       <Link href={articleHref} className="card-image-link" aria-label={story.title}>
         <div className="card-image-wrap"><NewsImage src={story.image} alt={story.imageAlt} className="card-image" /><span className="image-category">{story.category}</span></div>
       </Link>
-      <div className="card-copy">
+      <div className="card-copy card-copy-flex">
         <div className="card-meta"><span>{story.date}</span><i /> <span>{story.readTime}</span></div>
         <h3><Link href={articleHref}>{story.title}</Link></h3>
         <p>{story.excerpt}</p>

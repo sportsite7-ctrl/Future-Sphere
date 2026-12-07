@@ -31,6 +31,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       <Link href={pathFor("/category/tools")}>{locale === "en" ? "AI tools" : "Інструменти"}</Link>
       <Link href={pathFor("/category/research")}>{locale === "en" ? "Research" : "Дослідження"}</Link>
       <Link href={pathFor("/category/technology")}>{locale === "en" ? "Technology" : "Технології"}</Link>
+      <Link href={pathFor("/category/industry")}>{locale === "en" ? "Industry" : "Індустрія"}</Link>
     </nav>
     {query && <div className="search-results-label">{copy.searchResults} «{q}» · {results.length}</div>}
     {results.length > 0 ? <div className="listing-grid">{results.map((story) => <NewsCard key={story.slug} story={story} locale={locale} />)}</div> : query ? <div className="empty-state">{copy.noResults} <Link href={pathFor("/news")}>{copy.allNews}</Link>.</div> : <div className="search-hint">{copy.searchHint}</div>}

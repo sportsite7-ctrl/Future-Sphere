@@ -14,7 +14,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <p className="footer-note">{copy.footerNote}</p>
         </div>
         <div className="footer-links">
-          <Link href={pathFor("/news")}>{copy.footerNews}</Link><Link href={pathFor("/category/ai-models")}>{copy.navModels}</Link><Link href={pathFor("/category/tools")}>{copy.navTools}</Link><Link href={pathFor("/category/research")}>{copy.navResearch}</Link><Link href={pathFor("/about")}>{copy.footerAbout}</Link><Link href={pathFor("/search")}>{copy.search}</Link>
+          <Link href={pathFor("/news")}>{copy.footerNews}</Link><Link href={pathFor("/rankings")}>{locale === "en" ? "Rankings" : "Рейтинги"}</Link><Link href={pathFor("/category/ai-models")}>{copy.navModels}</Link><Link href={pathFor("/category/tools")}>{copy.navTools}</Link><Link href={pathFor("/category/research")}>{copy.navResearch}</Link><Link href={pathFor("/about")}>{copy.footerAbout}</Link><Link href={pathFor("/search")}>{copy.search}</Link><Link href={pathFor("/privacy")}>{locale === "en" ? "Privacy policy" : "Політика конфіденційності"}</Link><Link href={pathFor("/terms")}>{locale === "en" ? "Terms of use" : "Умови використання"}</Link><Link href={pathFor("/contact")}>{locale === "en" ? "Contact" : "Контакти"}</Link>
         </div>
       </div>
       <div className="footer-bottom"><span>© 2026 Future Sphere</span><span>{copy.footerTagline}</span></div>

@@ -102,7 +102,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <div className="article-sidebar-row"><span>{locale === "en" ? "Published" : "Опубліковано"}</span><b>{story.date}</b></div>
           <div className="article-sidebar-row"><span>{locale === "en" ? "Reading time" : "Час читання"}</span><b>{story.readTime}</b></div>
           <div className="article-sidebar-note">{locale === "en" ? "This briefing is based on the linked original publication. Follow the source for the full announcement and context." : "Цей матеріал підготовлено на основі першоджерела. Перейдіть до оригінальної публікації, щоб ознайомитися з повним контекстом."}</div>
-          {story.sourceUrl && <a className="article-sidebar-source" href={story.sourceUrl} target="_blank" rel="noreferrer">{locale === "en" ? "Open original source" : "Відкрити першоджерело"} <span>↗</span></a>}
         </div>
       </aside></div>
       <section className="related-section"><div className="section-heading"><div><div className="section-kicker">{copy.continueReading}</div><h2>{copy.moreFrom}<span>.</span></h2></div></div><div className="feature-grid">{related.map((item) => <NewsCard key={item.slug} story={item} locale={locale} />)}</div></section>
