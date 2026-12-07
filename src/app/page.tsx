@@ -33,9 +33,18 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const requestedPage = Math.max(1, Number.parseInt(pageParam || "1", 10) || 1);
   const page = Math.min(requestedPage, totalPages);
   const pageStories = orderedStories.slice((page - 1) * pageSize, page * pageSize);
-  const lead = localizeStory(pageStories[0] || orderedStories[0], locale);
-  const secondary = pageStories.slice(1, 3).map((story) => localizeStory(story, locale));
-  const latest = pageStories.slice(3, 5).map((story) => localizeStory(story, locale));
+  // Avoid showing the same stock/RSS image more than once on the homepage.
+  const seenImages = new Set<string>();
+  const distinctPageStories = pageStories.filter((story) => {
+    const imageKey = (story.image || "").split("?")[0];
+    if (!imageKey) return true;
+    if (seenImages.has(imageKey)) return false;
+    seenImages.add(imageKey);
+    return true;
+  });
+  const lead = localizeStory(distinctPageStories[0] || orderedStories[0], locale);
+  const secondary = distinctPageStories.slice(1, 3).map((story) => localizeStory(story, locale));
+  const latest = distinctPageStories.slice(3, 5).map((story) => localizeStory(story, locale));
   const websiteStructuredData = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -64,7 +73,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       </section>
       <section className="category-strip page-shell"><div className="section-kicker">{copy.navigation}</div><div className="category-pills">
         {categories.map((category) => <Link key={category.slug} href={pathFor(`/category/${category.slug}`)} className="category-pill">{category.name}<span>↗</span></Link>)}
-      </div></section>
+      </div><form className="strip-search" action={pathFor("/search")}><label className="sr-only" htmlFor="quick-search">{copy.search}</label><input id="quick-search" name="q" type="search" placeholder={locale === "en" ? "Search AI news…" : "Пошук новин про ШІ…"} /><button type="submit" aria-label={copy.search}>↗</button></form></section>
       <section className="content-section page-shell">
         <div className="section-heading"><div><div className="section-kicker">{copy.worthKnowing}</div><h2>{copy.ideas}<span>.</span></h2></div><Link href={pathFor("/news")} className="view-all">{copy.allMaterials} <span>↗</span></Link></div>
         <div className="feature-grid">{secondary.map((story) => <NewsCard key={story.slug} story={story} locale={locale} />)}</div>
@@ -78,6 +87,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         <aside className="editorial-aside">
           <div className="aside-card aside-note"><span className="aside-number">01 / {locale === "en" ? "PRINCIPLE" : "ПРИНЦИП"}</span><div className="aside-orbit"><span /><i /><b /></div><h3>{copy.lessNoise}<br />{copy.moreUnderstanding}</h3><p>{copy.editorialText}</p><Link href={pathFor("/about")} className="text-link">{copy.editorialApproach} <span>↗</span></Link></div>
           <div className="aside-card aside-topics"><span className="aside-number">{copy.focus}</span><h3>{copy.focusTitle}</h3><ul><li><Link href={pathFor("/category/ai-models")}>{copy.newModels} <span>↗</span></Link></li><li><Link href={pathFor("/category/tools")}>{copy.aiTools} <span>↗</span></Link></li><li><Link href={pathFor("/category/research")}>{copy.openResearch} <span>↗</span></Link></li><li><Link href={pathFor("/category/technology")}>{copy.newTech} <span>↗</span></Link></li></ul></div>
+          <div className="aside-card aside-rankings"><div className="aside-rankings-head"><span className="aside-number">{locale === "en" ? "MODEL SNAPSHOT" : "ЗРІЗ РЕЙТИНГУ"}</span><Link href={pathFor("/rankings")}>{locale === "en" ? "Full rankings ↗" : "Усі рейтинги ↗"}</Link></div><h3>{locale === "en" ? "Leading AI models" : "Моделі серед лідерів"}</h3><ol><li><span>Claude Fable 5.2</span><b>65</b></li><li><span>Claude Fable 5.2</span><b>62</b></li><li><span>GPT-6.2 Astra</span><b>62</b></li></ol><p>{locale === "en" ? "Overall capability index · source snapshot, 28 Nov 2026" : "Індекс загальних можливостей · зріз джерела, 28 лист. 2026"}</p></div>
+          <div className="aside-card aside-dark"><span className="aside-number">{locale === "en" ? "THE EDITORIAL IDEA" : "РЕДАКЦІЙНИЙ ПІДХІД"}</span><h3>{locale === "en" ? "Less noise. More understanding." : "Менше шуму. Більше розуміння."}</h3><p>{locale === "en" ? "A clear view of what is changing in artificial intelligence — with context and original sources." : "Зрозумілий погляд на зміни у світі штучного інтелекту — з контекстом і першоджерелами."}</p><Link href={pathFor("/about")} className="aside-dark-link">{locale === "en" ? "Our approach" : "Наш підхід"} <span>↗</span></Link></div>
         </aside>
       </div></section>
       <section className="manifesto page-shell"><div className="manifesto-mark"><BrandSymbol large /></div><div><div className="section-kicker">FUTURE SPHERE</div><h2>{copy.manifestoTitle}<br /><span>{copy.manifestoSub}</span></h2></div><p>{copy.manifestoText}</p></section>

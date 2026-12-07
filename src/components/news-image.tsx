@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 type NewsImageProps = {
   src?: string | null;
   alt: string;
@@ -12,8 +16,6 @@ function getEditorialImageUrl(src?: string | null) {
   const value = src?.trim();
   if (!value) return fallbackImage;
 
-  // Ask Unsplash for a large editorial rendition instead of inheriting
-  // small RSS thumbnail parameters. Other providers keep their original URL.
   if (value.startsWith("https://images.unsplash.com/")) {
     try {
       const url = new URL(value);
@@ -36,14 +38,17 @@ export function NewsImage({
   className = "",
   priority = false,
 }: NewsImageProps) {
+  const [loaded, setLoaded] = useState(false);
   return (
     <img
       src={getEditorialImageUrl(src)}
       alt={alt}
-      className={className}
+      className={`${className} ${loaded ? "image-is-loaded" : "image-is-loading"}`}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
       decoding="async"
+      onLoad={() => setLoaded(true)}
+      onError={() => setLoaded(true)}
     />
   );
 }

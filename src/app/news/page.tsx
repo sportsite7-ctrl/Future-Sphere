@@ -23,7 +23,15 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
   const locale = await getLocale();
   const copy = t(locale);
   const homePath = `/${locale}`;
-  const allItems = (await getStories(locale)).map((story) => localizeStory(story, locale));
+  const allStories = (await getStories(locale)).map((story) => localizeStory(story, locale));
+  const seenImages = new Set<string>();
+  const allItems = allStories.filter((story) => {
+    const imageKey = (story.image || "").split("?")[0];
+    if (!imageKey) return true;
+    if (seenImages.has(imageKey)) return false;
+    seenImages.add(imageKey);
+    return true;
+  });
   const pageSize = 6;
   const totalPages = Math.max(1, Math.ceil(allItems.length / pageSize));
   const requestedPage = Math.max(1, Number.parseInt((await searchParams).page || "1", 10) || 1);

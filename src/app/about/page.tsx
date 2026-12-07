@@ -31,6 +31,11 @@ export default async function AboutPage() {
       <div className="about-principles">
         {copy.principles.map(([label, title, description]) => <article key={label}><span>{label}</span><h2>{title}</h2><p>{description}</p></article>)}
       </div>
+      <nav className="about-resource-links" aria-label={locale === "en" ? "Project information" : "Інформація про проєкт"}>
+        <Link href={`/${locale}/contact`}>{locale === "en" ? "Contact" : "Контакти"} ↗</Link>
+        <Link href={`/${locale}/privacy`}>{locale === "en" ? "Privacy policy" : "Політика конфіденційності"} ↗</Link>
+        <Link href={`/${locale}/terms`}>{locale === "en" ? "Terms of use" : "Умови використання"} ↗</Link>
+      </nav>
     </section>
   );
 }
