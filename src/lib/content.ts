@@ -10,23 +10,30 @@ export type ContentCategory = {
 
 type EditorialImage = { url: string; alt: string };
 
-// A small, curated set of six dependable editorial themes.
-// Each image is selected from the article's source, title and category.
+// A curated set of 15 distinct editorial images across six AI-news themes.
+// The title hash keeps each article's chosen fallback stable between page views.
 const editorialImageSets: Record<string, EditorialImage[]> = {
   ai: [
     { url: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1500&q=85", alt: "Abstract artificial intelligence visualization" },
     { url: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1500&q=85", alt: "Scientific visualization representing AI research" },
-    { url: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1500&q=85", alt: "Computing hardware used in artificial intelligence" },
+    { url: "https://images.unsplash.com/photo-1674027444485-cec3da58eef4?auto=format&fit=crop&w=1500&q=85", alt: "Abstract sphere and connected points representing an AI network" },
+    { url: "https://images.unsplash.com/photo-1549925245-f20a1bac6454?auto=format&fit=crop&w=1500&q=85", alt: "Neural network visualization representing machine learning" },
   ],
   gemini: [
     { url: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1500&q=85", alt: "Scientific visualization representing AI research" },
-    { url: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1500&q=85", alt: "Abstract artificial intelligence visualization" },
+    { url: "https://images.unsplash.com/photo-1674027444485-cec3da58eef4?auto=format&fit=crop&w=1500&q=85", alt: "Abstract sphere and connected points representing an AI network" },
   ],
   robotics: [
     { url: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1500&q=85", alt: "Modern robot representing robotics and automation" },
+    { url: "https://images.unsplash.com/photo-1631882456892-54a30e92fe4f?auto=format&fit=crop&w=1500&q=85", alt: "Humanoid research robot in a laboratory" },
+    { url: "https://images.unsplash.com/photo-1593376853899-fbb47a057fa0?auto=format&fit=crop&w=1500&q=85", alt: "ASIMO humanoid robot in a modern building" },
+    { url: "https://images.unsplash.com/photo-1737644467636-6b0053476bb2?auto=format&fit=crop&w=1500&q=85", alt: "Humanoid robot portrait representing robotics research" },
   ],
   chips: [
     { url: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1500&q=85", alt: "Computer chip and electronic circuit board" },
+    { url: "https://images.unsplash.com/photo-1749006590639-e749e6b7d84c?auto=format&fit=crop&w=1500&q=85", alt: "AI microchip on a circuit board" },
+    { url: "https://images.unsplash.com/photo-1782330136411-c8d8aed015b5?auto=format&fit=crop&w=1500&q=85", alt: "Glowing computer chip on a detailed circuit board" },
+    { url: "https://images.unsplash.com/photo-1782155789607-1f3a0d3f949b?auto=format&fit=crop&w=1500&q=85", alt: "Computer circuit board with a central processing chip" },
   ],
   tools: [
     { url: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1500&q=85", alt: "Software development workstation representing AI tools" },
