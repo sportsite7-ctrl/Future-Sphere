@@ -28,7 +28,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const pathFor = (path: string) => `/${locale}${path === "/" ? "" : path}`;
   const [{ page: pageParam }, stories, categories] = await Promise.all([searchParams, getStories(locale), getCategories(locale)]);
   const orderedStories = [...stories].sort((a, b) => Number(Boolean(b.isFeatured)) - Number(Boolean(a.isFeatured)));
-  const pageSize = 5;
+  const pageSize = 7;
   const totalPages = Math.max(1, Math.ceil(orderedStories.length / pageSize));
   const requestedPage = Math.max(1, Number.parseInt(pageParam || "1", 10) || 1);
   const page = Math.min(requestedPage, totalPages);
@@ -37,7 +37,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   // editorial image selection, not in the content list (filtering hid cards).
   const lead = localizeStory(pageStories[0] || orderedStories[0], locale);
   const secondary = pageStories.slice(1, 3).map((story) => localizeStory(story, locale));
-  const latest = pageStories.slice(3, 5).map((story) => localizeStory(story, locale));
+  const latest = pageStories.slice(3, 7).map((story) => localizeStory(story, locale));
   const websiteStructuredData = {
     "@context": "https://schema.org",
     "@type": "WebSite",
