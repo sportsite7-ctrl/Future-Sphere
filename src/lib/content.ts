@@ -10,13 +10,12 @@ export type ContentCategory = {
 
 type EditorialImage = { url: string; alt: string };
 
-// A small, curated set of six dependable editorial themes.
-// Each image is selected from the article's source, title and category.
+// Curated image pools use only image URLs already present in the project.
+// Expand these pools with reviewed assets rather than guessed or unverified URLs.
 const editorialImageSets: Record<string, EditorialImage[]> = {
   ai: [
     { url: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1500&q=85", alt: "Abstract artificial intelligence visualization" },
     { url: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1500&q=85", alt: "Scientific visualization representing AI research" },
-    { url: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1500&q=85", alt: "Computing hardware used in artificial intelligence" },
   ],
   gemini: [
     { url: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1500&q=85", alt: "Scientific visualization representing AI research" },

@@ -28,23 +28,16 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const pathFor = (path: string) => `/${locale}${path === "/" ? "" : path}`;
   const [{ page: pageParam }, stories, categories] = await Promise.all([searchParams, getStories(locale), getCategories(locale)]);
   const orderedStories = [...stories].sort((a, b) => Number(Boolean(b.isFeatured)) - Number(Boolean(a.isFeatured)));
-  const pageSize = 5;
+  const pageSize = 7;
   const totalPages = Math.max(1, Math.ceil(orderedStories.length / pageSize));
   const requestedPage = Math.max(1, Number.parseInt(pageParam || "1", 10) || 1);
   const page = Math.min(requestedPage, totalPages);
   const pageStories = orderedStories.slice((page - 1) * pageSize, page * pageSize);
-  // Avoid showing the same stock/RSS image more than once on the homepage.
-  const seenImages = new Set<string>();
-  const distinctPageStories = pageStories.filter((story) => {
-    const imageKey = (story.image || "").split("?")[0];
-    if (!imageKey) return true;
-    if (seenImages.has(imageKey)) return false;
-    seenImages.add(imageKey);
-    return true;
-  });
-  const lead = localizeStory(distinctPageStories[0] || orderedStories[0], locale);
-  const secondary = distinctPageStories.slice(1, 3).map((story) => localizeStory(story, locale));
-  const latest = distinctPageStories.slice(3, 5).map((story) => localizeStory(story, locale));
+  // Keep every selected story visible. Image de-duplication belongs in the
+  // editorial image selection, not in the content list (filtering hid cards).
+  const lead = localizeStory(pageStories[0] || orderedStories[0], locale);
+  const secondary = pageStories.slice(1, 3).map((story) => localizeStory(story, locale));
+  const latest = pageStories.slice(3, 7).map((story) => localizeStory(story, locale));
   const websiteStructuredData = {
     "@context": "https://schema.org",
     "@type": "WebSite",
