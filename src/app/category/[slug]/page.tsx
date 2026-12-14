@@ -13,10 +13,25 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const locale = await getLocale();
   const [category, stories] = await Promise.all([(async () => (await getCategories(locale)).find((item) => item.slug === slug))(), getStories(locale)]);
   if (!category) return { robots: { index: false, follow: true } };
+  const title = locale === "en" ? category.name + " — AI News & Insights" : category.name + " — новини та огляди";
+  const canonical = localeUrl(locale, "/category/" + slug);
   return {
-    title: locale === "en" ? category.name + " — AI News & Insights" : category.name + " — новини та огляди",
+    title: title + " | Future Sphere",
     description: category.description,
-    alternates: { canonical: localeUrl(locale, "/category/" + slug), languages: { "uk-UA": localeUrl("uk", "/category/" + slug), "en-US": localeUrl("en", "/category/" + slug) } },
+    alternates: { canonical, languages: { "uk-UA": localeUrl("uk", "/category/" + slug), "en-US": localeUrl("en", "/category/" + slug) } },
+    openGraph: {
+      type: "website",
+      url: canonical,
+      siteName: "Future Sphere",
+      title: title + " | Future Sphere",
+      description: category.description,
+      locale: locale === "uk" ? "uk_UA" : "en_US",
+    },
+    twitter: {
+      card: "summary",
+      title: title + " | Future Sphere",
+      description: category.description,
+    },
     robots: stories.some((story) => story.categorySlug === slug && !story.isDemo) ? { index: true, follow: true } : { index: false, follow: true },
   };
 }
