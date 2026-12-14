@@ -3,7 +3,7 @@ import { getCategories, getStories } from "@/lib/content";
 import type { Story } from "@/lib/stories";
 
 const siteUrl = "https://future-sphere-henna.vercel.app";
-const localized = (locale: "uk" | "en", path: string) => `${siteUrl}/${locale}${path === "/" ? "" : path}`;
+const localized = (locale: "uk" | "en", path: string) => locale === "uk" && path === "/" ? `${siteUrl}/` : `${siteUrl}/${locale}${path === "/" ? "" : path}`;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [ukCategories, enCategories, ukStories, enStories] = await Promise.all([
@@ -20,6 +20,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.5,
       alternates: { languages: { "uk-UA": localized("uk", "/about"), "en-US": localized("en", "/about") } }
+    });
+    pages.push({
+      url: localized(locale, "/rankings"),
+      changeFrequency: "weekly",
+      priority: 0.65,
+      alternates: { languages: { "uk-UA": localized("uk", "/rankings"), "en-US": localized("en", "/rankings") } }
     });
   }
 
