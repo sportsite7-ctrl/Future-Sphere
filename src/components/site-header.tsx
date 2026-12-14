@@ -30,7 +30,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       <div className="header-inner">
         <Link href={pathFor("/")} className="brand" aria-label="Future Sphere — home" onClick={() => setMenuOpen(false)}>
           <BrandSymbol />
-          <span className="brand-wordmark">future<span>sphere</span></span>
+          <span className="brand-wordmark">Future <span>Sphere</span></span>
         </Link>
         <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label={locale === "uk" ? "Головна навігація" : "Main navigation"}>
           {navItems.map((item) => <Link key={item.href} href={pathFor(item.href)} onClick={() => setMenuOpen(false)}>{item.label}</Link>)}
