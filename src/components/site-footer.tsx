@@ -10,7 +10,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
     <footer className="site-footer">
       <div className="footer-main">
         <div>
-          <Link href={pathFor("/")} className="brand footer-brand"><BrandSymbol /><span className="brand-wordmark">future<span>sphere</span></span></Link>
+          <Link href={pathFor("/")} className="brand footer-brand"><BrandSymbol /><span className="brand-wordmark">Future <span>Sphere</span></span></Link>
           <p className="footer-note">{copy.footerNote}</p>
         </div>
         <div className="footer-links">
