@@ -11,5 +11,7 @@ export function localePath(locale: Locale, path = "/"): string {
 }
 
 export function localeUrl(locale: Locale, path = "/"): string {
-  return `https://future-sphere-henna.vercel.app${localePath(locale, path)}`;
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  if (locale === "uk" && normalized === "/") return "https://future-sphere-henna.vercel.app/";
+  return `https://future-sphere-henna.vercel.app${localePath(locale, normalized)}`;
 }
