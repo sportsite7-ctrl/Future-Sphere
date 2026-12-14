@@ -22,7 +22,9 @@ export function proxy(request: NextRequest) {
   }
 
   if (pathname === "/") {
-    return NextResponse.redirect(new URL("/uk", request.url), 308);
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set("x-fs-locale", "uk");
+    return NextResponse.next({ request: { headers: requestHeaders } });
   }
 
   const localized = pathname.match(/^\/(uk|en)(\/.*)?$/);
