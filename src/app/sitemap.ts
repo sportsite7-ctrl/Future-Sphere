@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+
+export const dynamic = "force-dynamic";
 import { getCategories, getStories } from "@/lib/content";
 import type { Story } from "@/lib/stories";
 
