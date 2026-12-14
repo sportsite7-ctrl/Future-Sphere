@@ -9,16 +9,44 @@ import { t } from "@/lib/i18n";
 import { localizeStory } from "@/lib/i18n";
 import { Pagination } from "@/components/pagination";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}): Promise<Metadata> {
   const locale = await getLocale();
-  const hasRealStories = (await getStories(locale)).some((story) => !story.isDemo);
+  const [{ page: pageParam }, stories] = await Promise.all([searchParams, getStories(locale)]);
+  const totalPages = Math.max(1, Math.ceil(stories.length / 5));
+  const requestedPage = Math.max(1, Number.parseInt(pageParam || "1", 10) || 1);
+  const page = Math.min(requestedPage, totalPages);
+  const canonicalUrl = new URL(localeUrl(locale, "/"));
+  if (page > 1) canonicalUrl.searchParams.set("page", String(page));
+  const canonical = canonicalUrl.toString();
+  const title = locale === "en" ? "AI News, Research & Tools" : "Новини ШІ, дослідження та інструменти";
+  const description = locale === "en"
+    ? "Follow the latest AI news, model releases, research and tools with context and links to original sources."
+    : "Останні новини штучного інтелекту, нові моделі, дослідження та інструменти з поясненнями й посиланнями на першоджерела.";
   return {
-    title: locale === "en" ? "AI News, Research & Tools" : "Новини ШІ, дослідження та інструменти",
-    description: locale === "en"
-      ? "Follow the latest AI news, model releases, research and tools with context and links to original sources."
-      : "Останні новини штучного інтелекту, нові моделі, дослідження та інструменти з поясненнями й посиланнями на першоджерела.",
-    alternates: { canonical: localeUrl(locale, "/"), languages: { "uk-UA": localeUrl("uk", "/"), "en-US": localeUrl("en", "/") } },
-    robots: hasRealStories ? { index: true, follow: true } : { index: false, follow: true },
+    title: `${title} | Future Sphere`,
+    description,
+    alternates: {
+      canonical,
+      ...(page === 1 ? { languages: { "uk-UA": localeUrl("uk", "/"), "en-US": localeUrl("en", "/") } } : {}),
+    },
+    openGraph: {
+      type: "website",
+      url: canonical,
+      siteName: "Future Sphere",
+      title: `${title} | Future Sphere`,
+      description,
+      locale: locale === "uk" ? "uk_UA" : "en_US",
+    },
+    twitter: {
+      card: "summary",
+      title: `${title} | Future Sphere`,
+      description,
+    },
+    robots: stories.some((story) => !story.isDemo) ? { index: true, follow: true } : { index: false, follow: true },
   };
 }
 
