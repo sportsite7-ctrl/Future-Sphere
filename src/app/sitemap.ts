@@ -21,12 +21,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.5,
       alternates: { languages: { "uk-UA": localized("uk", "/about"), "en-US": localized("en", "/about") } }
     });
-    pages.push({
-      url: localized(locale, "/rankings"),
-      changeFrequency: "weekly",
-      priority: 0.65,
-      alternates: { languages: { "uk-UA": localized("uk", "/rankings"), "en-US": localized("en", "/rankings") } }
-    });
   }
 
   for (const locale of ["uk", "en"] as const) {
